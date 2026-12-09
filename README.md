@@ -1,8 +1,35 @@
-# Mintigate guest tasks
+# Mintigate Guided Pilot
 
-This repository receives guest task requests. An invited guest asks, in one issue, for one small change to one of the public repositories they were authorised for. The answer is one comment on that issue: the result of the checks and, when it is verified, the patch. Nothing is pushed to any repository, and no pull request is opened for you.
+**Hand off the work. Keep the decisions.**
 
-The pilot is not open yet. Until it is, every request is refused before anything runs.
+An invitation-only pilot in development for small, agreed changes to eligible public GitHub repositories. A developer defines the task, the files that may change and the checks to run. Mintigate returns a result and, when verified, the patch to review. Nothing is pushed to the target repository and no pull request is opened on your behalf.
+
+> **Current status: not open for external submissions.** Until the pilot opens, requests are refused before execution. The examples below are internal trials, not customer or maintainer engagements.
+
+## One real repository, two verification outcomes
+
+On **11 November 2026**, two internal hosted trials addressed the same small task from [github/paste-markdown #104](https://github.com/github/paste-markdown/issues/104), on a fixed public repository revision. The proposed change involved two existing files.
+
+| Trial | What the report records | Result |
+| --- | --- | --- |
+| [#1: verification incomplete](https://github.com/MintCoderpro/mintigate-pilot/issues/1#issuecomment-6789597088) | Dependency installation failed; the requested lint and tests did not run. | **NOT_ACCEPTED** |
+| [#2: requested checks passed](https://github.com/MintCoderpro/mintigate-pilot/issues/2#issuecomment-6793384008) | The patch was checked; lint and tests passed. | **ACCEPTED** |
+
+The difference is the evidence, not simply the proposed code. In the first historical report, a candidate patch was displayed even though verification did not complete. It is **not a verified patch** and should not be treated as ready to apply.
+
+Both trials were initiated internally by Mintigate. Mintigate did not push to the target repository or open a pull request there, and its maintainers did not approve the patch. The public reports describe those bounded trials; the proprietary Runtime and internal records are not published here.
+
+## What a guided task involves
+
+1. Agree one task, the allowed files and the acceptance criteria.
+2. Receive a proposed patch within that scope.
+3. Run the requested checks separately and receive the recorded result.
+4. Review the patch and decide whether to use it. The final decision stays with the developer.
+
+[Try the separate offline demonstration](https://github.com/MintCoderpro/mintigate-demo) to see a simplified example of scoped changes and human approval boundaries.
+
+<details>
+<summary><strong>Technical request specification, model instructions and limits (for invited guests)</strong></summary>
 
 ## Who can ask
 
@@ -77,3 +104,10 @@ No result is a review or an approval. Applying the patch, opening a pull request
 - Checks are npm scripts of your repository; without a `package-lock.json`, no dependency is installed.
 - One request, one model call, one comment. A patch longer than 50,000 characters is withheld, not cut.
 - The task, the criteria and the listed files are sent to the Claude API. Everything in the issue, and the result, is public.
+
+</details>
+
+## Explore Mintigate
+
+- [Mintigate project and Guided Pilot](https://mintigate.com/)
+- [Website QA](https://mintigate.com/qa/), a separate independent website-checking service.
